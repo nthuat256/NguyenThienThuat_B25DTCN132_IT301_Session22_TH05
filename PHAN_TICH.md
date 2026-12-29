@@ -36,12 +36,14 @@ dates chứa khóa ngày, cho phép bisect trực tiếp mà không tạo lại 
 
 ## 5. Số đo và Big-O
 
-Đo thực tế phần benchmark tương ứng trong môi trường Linux x86_64, Python 3.13.5, 200 khoảng ngày chung, seed 20, timeit một lượt; không phải máy cá nhân sinh viên.
+Đo thực tế thuật toán benchmark đúng theo mã trên GitHub trong môi trường Linux x86_64, Python 3.13.5, 200 khoảng ngày chung cho hai phương pháp ở mỗi n, seed 20, timeit một lượt; không phải máy cá nhân sinh viên.
 
 | n | duyệt cả sổ (ms) | bisect (ms) |
 |---:|---:|---:|
-| 20000 | 376.71 | 0.60 |
-| 40000 | 762.85 | 0.63 |
-| 80000 | 1807.16 | 0.97 |
+| 20000 | 402.19 | 1.69 |
+| 40000 | 811.52 | 1.06 |
+| 80000 | 2271.97 | 0.60 |
 
 period_scan O(n), bounds O(log n), period và summary O(log n + k) với k là số kết quả. Khi n gấp đôi, duyệt tăng khoảng hai lần hoặc hơn do dao động, bisect tăng ít hơn. Phép đo so sánh duyệt lấy kết quả với tìm hai mốc, chưa tính lát cắt của bisect. Chạy main.py chọn 4 để đo lại trên máy cá nhân; chạy kiem_tra.py để xác nhận bốn mục và giới hạn hai giây.
+
+Kiểm tra riêng thuật toán bounds với 20.000 truy vấn trên 200.000 giao dịch: 0,108 giây trong môi trường đo. Chưa chạy toàn bộ kiem_tra.py trên bản GitHub.
